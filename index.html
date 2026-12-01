@@ -1,1 +1,494 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050805">
+<title>CART3R.JAILBREAK</title>
+
+<style>
+:root {
+    --bg: #050805;
+    --panel: #0a100b;
+    --green: #a3ff12;
+    --green2: #42c900;
+    --text: #eaffdf;
+    --muted: #82917e;
+    --border: rgba(163,255,18,.22);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 0%, #10200d 0%, transparent 55%),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .12;
+    background-image:
+        linear-gradient(rgba(163,255,18,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(163,255,18,.12) 1px, transparent 1px);
+    background-size: 45px 45px;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(5,8,5,.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--green);
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 19px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 13px;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.tag {
+    color: var(--green);
+    border: 1px solid var(--border);
+    background: rgba(163,255,18,.06);
+    border-radius: 30px;
+    padding: 9px 18px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-size: clamp(43px, 8vw, 88px);
+    font-weight: 900;
+    letter-spacing: -4px;
+    line-height: 1;
+}
+
+h1 span {
+    color: var(--green);
+    text-shadow: 0 0 35px rgba(163,255,18,.3);
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: 22px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 24px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.primary {
+    background: var(--green);
+    color: #071000;
+    box-shadow: 0 0 25px rgba(163,255,18,.15);
+}
+
+.primary:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.secondary {
+    color: var(--green);
+    border: 1px solid var(--border);
+    background: rgba(163,255,18,.04);
+}
+
+.secondary:hover {
+    border-color: var(--green);
+    background: rgba(163,255,18,.1);
+}
+
+.status {
+    margin-top: 55px;
+    padding: 16px 25px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(10,16,11,.8);
+    color: var(--muted);
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.status span {
+    color: var(--green);
+}
+
+section {
+    position: relative;
+    padding: 90px 9%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 13px;
+}
+
+h2 {
+    font-size: 34px;
+    margin-bottom: 16px;
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    padding: 25px;
+    background: linear-gradient(145deg, #0c150d, #080c08);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--green);
+    box-shadow: 0 10px 35px rgba(80,255,0,.07);
+}
+
+.card h3 {
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--green);
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.test-panel {
+    display: none;
+    margin-top: 25px;
+}
+
+.test-panel.visible {
+    display: block;
+    animation: appear .3s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.info {
+    border-left: 2px solid var(--green);
+    padding: 18px 22px;
+    background: rgba(163,255,18,.04);
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+    border-radius: 0 8px 8px 0;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--green);
+}
+
+@media(max-width:650px) {
+    nav {
+        padding: 17px 5%;
+    }
+    nav a {
+        margin-left: 10px;
+        font-size: 11px;
+    }
+    .logo {
+        font-size: 15px;
+    }
+    section {
+        padding: 65px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">CART3R<span>.</span></div>
+    <div>
+        <a href="#home">HOME</a>
+        <a href="#downloads">DOWNLOADS</a>
+        <a href="#compatibility">COMPATIBILITY</a>
+        <a href="#about">ABOUT</a>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+    <div class="tag">CART3R PROJECT // OFFICIAL WEBSITE</div>
+
+    <h1>TAKE CONTROL.<br><span>STAY INFORMED.</span></h1>
+
+    <p class="subtitle">
+        Welcome to CART3R.JAILBREAK.
+        Explore releases, project updates, compatibility information
+        and documentation in one place.
+    </p>
+
+    <div class="buttons">
+        <a class="btn primary"
+           href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases/latest">
+           DOWNLOAD LATEST VERSION
+        </a>
+
+        <a class="btn secondary" href="#downloads">
+           EXPLORE DOWNLOADS
+        </a>
+    </div>
+
+    <div class="status">
+        PROJECT STATUS: <span>IN DEVELOPMENT</span>
+        &nbsp; // &nbsp;
+        VERSION: <span>LATEST RELEASE</span>
+    </div>
+</header>
+
+<section id="downloads">
+    <div class="section-title">01 // DOWNLOAD CENTER</div>
+    <h2>Get CART3R.</h2>
+    <p class="description">
+        Download the latest release or explore previous test builds.
+        Always check the release notes before installing.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Latest Release</h3>
+            <p>
+                The main public release. This is the recommended
+                starting point for users.
+            </p>
+            <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases/latest">
+                VIEW LATEST RELEASE →
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Test Builds</h3>
+            <p>
+                Explore older experimental builds and the
+                non-jailbreak version.
+            </p>
+            <a href="#" id="testToggle">
+                INSTALL TEST VERSIONS ↓
+            </a>
+        </div>
+    </div>
+
+    <div class="test-panel" id="testPanel">
+        <div class="grid">
+            <div class="card">
+                <h3>Jailbreak Version 1</h3>
+                <p>First experimental build.</p>
+                <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases">
+                    FIND RELEASE →
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Jailbreak Version 2</h3>
+                <p>Second experimental build.</p>
+                <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases">
+                    FIND RELEASE →
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Jailbreak Version 3</h3>
+                <p>Third experimental build.</p>
+                <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases">
+                    FIND RELEASE →
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Non-Jailbreak Version</h3>
+                <p>Experimental build without jailbreak functionality.</p>
+                <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases">
+                    FIND RELEASE →
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="compatibility">
+    <div class="section-title">02 // DEVICE INFORMATION</div>
+    <h2>Compatibility.</h2>
+    <p class="description">
+        Compatibility depends on the device, iOS version and
+        the features available in each release.
+    </p>
+
+    <div class="info">
+        SYSTEM INFORMATION: NOT ALL CONFIGURATIONS HAVE BEEN VERIFIED.<br>
+        Check the documentation and release notes for confirmed
+        device and software support. Do not assume universal compatibility.
+    </div>
+</section>
+
+<section id="documentation">
+    <div class="section-title">03 // DOCUMENTATION</div>
+    <h2>Project documentation.</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Installation Guide</h3>
+            <p>Read the instructions and requirements for each release.</p>
+            <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK">
+                VIEW REPOSITORY →
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Release Notes</h3>
+            <p>Review changes, known issues and build information.</p>
+            <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases">
+                VIEW RELEASES →
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Support</h3>
+            <p>Find the source code and report project issues.</p>
+            <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/issues">
+                OPEN ISSUES →
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <div class="section-title">04 // ABOUT THE PROJECT</div>
+    <h2>Built with CART3R.</h2>
+    <p class="description">
+        CART3R.JAILBREAK is an independent development project.
+        This website provides access to releases, project information
+        and documentation.
+    </p>
+
+    <a class="btn secondary"
+       href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK">
+       VIEW SOURCE ON GITHUB
+    </a>
+</section>
+
+<footer>
+    <p>© <span id="year"></span> CART3R.JAILBREAK</p>
+    <p style="margin-top:9px">INDEPENDENT PROJECT // NOT AFFILIATED WITH APPLE</p>
+</footer>
+
+<script>
+const toggle = document.getElementById("testToggle");
+const panel = document.getElementById("testPanel");
+
+toggle.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    panel.classList.toggle("visible");
+
+    toggle.textContent = panel.classList.contains("visible")
+        ? "HIDE TEST VERSIONS ↑"
+        : "INSTALL TEST VERSIONS ↓";
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
