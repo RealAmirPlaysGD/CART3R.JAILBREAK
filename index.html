@@ -240,6 +240,10 @@ h2 {
     font-weight: bold;
 }
 
+.card a:hover {
+    text-decoration: underline;
+}
+
 .test-panel {
     display: none;
     margin-top: 25px;
@@ -250,11 +254,6 @@ h2 {
     animation: appear .3s ease;
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
 .info {
     border-left: 2px solid var(--green);
     padding: 18px 22px;
@@ -263,6 +262,17 @@ h2 {
     line-height: 1.8;
     font-size: 13px;
     border-radius: 0 8px 8px 0;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 footer {
@@ -280,14 +290,19 @@ footer span {
 @media(max-width:650px) {
     nav {
         padding: 17px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
     }
+
     nav a {
         margin-left: 10px;
         font-size: 11px;
     }
+
     .logo {
         font-size: 15px;
     }
+
     section {
         padding: 65px 7%;
     }
@@ -299,18 +314,24 @@ footer span {
 
 <nav>
     <div class="logo">CART3R<span>.</span></div>
+
     <div>
         <a href="#home">HOME</a>
         <a href="#downloads">DOWNLOADS</a>
         <a href="#compatibility">COMPATIBILITY</a>
+        <a href="#documentation">DOCS</a>
         <a href="#about">ABOUT</a>
     </div>
 </nav>
 
 <header class="hero" id="home">
+
     <div class="tag">CART3R PROJECT // OFFICIAL WEBSITE</div>
 
-    <h1>TAKE CONTROL.<br><span>STAY INFORMED.</span></h1>
+    <h1>
+        TAKE CONTROL.<br>
+        <span>STAY INFORMED.</span>
+    </h1>
 
     <p class="subtitle">
         Welcome to CART3R.JAILBREAK.
@@ -319,6 +340,7 @@ footer span {
     </p>
 
     <div class="buttons">
+
         <a class="btn primary"
            href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases/latest">
            DOWNLOAD LATEST VERSION
@@ -327,30 +349,37 @@ footer span {
         <a class="btn secondary" href="#downloads">
            EXPLORE DOWNLOADS
         </a>
+
     </div>
 
     <div class="status">
         PROJECT STATUS: <span>IN DEVELOPMENT</span>
         &nbsp; // &nbsp;
-        VERSION: <span>LATEST RELEASE</span>
+        VERSION: <span>ALPHA / BETA</span>
     </div>
+
 </header>
 
 <section id="downloads">
+
     <div class="section-title">01 // DOWNLOAD CENTER</div>
+
     <h2>Get CART3R.</h2>
+
     <p class="description">
-        Download the latest release or explore previous test builds.
-        Always check the release notes before installing.
+        Download the latest release or explore experimental builds.
+        Check release notes and compatibility information before installing.
     </p>
 
     <div class="grid">
+
         <div class="card">
             <h3>Latest Release</h3>
             <p>
-                The main public release. This is the recommended
-                starting point for users.
+                Visit the releases page to find the latest published
+                version of CART3R.
             </p>
+
             <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases/latest">
                 VIEW LATEST RELEASE →
             </a>
@@ -359,58 +388,96 @@ footer span {
         <div class="card">
             <h3>Test Builds</h3>
             <p>
-                Explore older experimental builds and the
-                non-jailbreak version.
+                Explore experimental versions, including Alpha
+                and Beta releases.
             </p>
+
             <a href="#" id="testToggle">
                 INSTALL TEST VERSIONS ↓
             </a>
         </div>
+
     </div>
 
     <div class="test-panel" id="testPanel">
+
         <div class="grid">
+
             <div class="card">
-                <h3>Jailbreak Version 1</h3>
-                <p>First experimental build.</p>
-                <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases">
-                    FIND RELEASE →
+                <h3>ALPHA 2.0</h3>
+                <p>
+                    Jailbreak Version 1.
+                    Experimental release.
+                </p>
+
+                <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases/tag/alpha2">
+                    VIEW RELEASE →
                 </a>
             </div>
 
             <div class="card">
-                <h3>Jailbreak Version 2</h3>
-                <p>Second experimental build.</p>
+                <h3>ALPHA 2.1</h3>
+                <p>
+                    Jailbreak Version 2.
+                    Experimental release.
+                </p>
+
                 <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases">
-                    FIND RELEASE →
+                    VIEW RELEASE →
                 </a>
             </div>
 
             <div class="card">
-                <h3>Jailbreak Version 3</h3>
-                <p>Third experimental build.</p>
+                <h3>ALPHA 2.2</h3>
+                <p>
+                    Jailbreak Version 3.
+                    Experimental release.
+                </p>
+
                 <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases">
-                    FIND RELEASE →
+                    VIEW RELEASE →
                 </a>
             </div>
 
             <div class="card">
-    <h3>ALPHA 1.0</h3>
-    <p>Non-jailbreak experimental release.</p>
-    <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases/tag/dev-release">
-        DOWNLOAD ALPHA 1.0 →
-    </a>
-</div>
+                <h3>BETA 1.0</h3>
+                <p>
+                    Jailbreak Version 4.
+                    Experimental release.
+                </p>
+
+                <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases">
+                    VIEW RELEASE →
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>ALPHA 1.0</h3>
+                <p>
+                    Non-jailbreak version.
+                    Experimental release.
+                </p>
+
+                <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases/tag/dev-release">
+                    VIEW RELEASE →
+                </a>
+            </div>
+
         </div>
+
     </div>
+
 </section>
 
 <section id="compatibility">
+
     <div class="section-title">02 // DEVICE INFORMATION</div>
+
     <h2>Compatibility.</h2>
+
     <p class="description">
         Compatibility depends on the device, iOS version and
-        the features available in each release.
+        features available in each release.
     </p>
 
     <div class="info">
@@ -418,16 +485,23 @@ footer span {
         Check the documentation and release notes for confirmed
         device and software support. Do not assume universal compatibility.
     </div>
+
 </section>
 
 <section id="documentation">
+
     <div class="section-title">03 // DOCUMENTATION</div>
+
     <h2>Project documentation.</h2>
 
     <div class="grid">
+
         <div class="card">
             <h3>Installation Guide</h3>
-            <p>Read the instructions and requirements for each release.</p>
+            <p>
+                Read the requirements and instructions for each release.
+            </p>
+
             <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK">
                 VIEW REPOSITORY →
             </a>
@@ -435,7 +509,10 @@ footer span {
 
         <div class="card">
             <h3>Release Notes</h3>
-            <p>Review changes, known issues and build information.</p>
+            <p>
+                Review changes, known issues and build information.
+            </p>
+
             <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/releases">
                 VIEW RELEASES →
             </a>
@@ -443,17 +520,25 @@ footer span {
 
         <div class="card">
             <h3>Support</h3>
-            <p>Find the source code and report project issues.</p>
+            <p>
+                Find the source code and report project issues.
+            </p>
+
             <a href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK/issues">
                 OPEN ISSUES →
             </a>
         </div>
+
     </div>
+
 </section>
 
 <section id="about">
+
     <div class="section-title">04 // ABOUT THE PROJECT</div>
+
     <h2>Built with CART3R.</h2>
+
     <p class="description">
         CART3R.JAILBREAK is an independent development project.
         This website provides access to releases, project information
@@ -464,18 +549,26 @@ footer span {
        href="https://github.com/RealAmirPlaysGD/CART3R.JAILBREAK">
        VIEW SOURCE ON GITHUB
     </a>
+
 </section>
 
 <footer>
+
     <p>© <span id="year"></span> CART3R.JAILBREAK</p>
-    <p style="margin-top:9px">INDEPENDENT PROJECT // NOT AFFILIATED WITH APPLE</p>
+
+    <p style="margin-top:9px">
+        INDEPENDENT PROJECT // NOT AFFILIATED WITH APPLE
+    </p>
+
 </footer>
 
 <script>
+
 const toggle = document.getElementById("testToggle");
 const panel = document.getElementById("testPanel");
 
 toggle.addEventListener("click", function(event) {
+
     event.preventDefault();
 
     panel.classList.toggle("visible");
@@ -483,12 +576,13 @@ toggle.addEventListener("click", function(event) {
     toggle.textContent = panel.classList.contains("visible")
         ? "HIDE TEST VERSIONS ↑"
         : "INSTALL TEST VERSIONS ↓";
+
 });
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
+
 </script>
 
 </body>
 </html>
-
